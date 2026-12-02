@@ -1,0 +1,113 @@
+* {
+    margin: 0;
+    padding: 0;
+    
+    box-sizing: border-box;
+}
+
+/* Основные стили всей страницы */
+body {
+    font-family: Arial, sans-serif; /* Шрифт текста */
+    background-color: #bef574;      /* Цвет фона страницы */
+    color: #333;                    /* Основной цвет текста */
+}
+
+/* Галерея */
+.gallery {
+    max-width: 1200px; /* Максимальная ширина блока */
+    margin: 0 auto;    /* Центрируем блок по горизонтали */
+    padding: 40px 20px; /* Внутренние отступы */
+    text-align: center; /* Выравниваем текст по центру */
+}
+
+/* Заголовок галереи */
+.gallery__title {
+    margin-bottom: 15px; /* Отступ снизу */
+    font-size: 32px;     /* Размер шрифта */
+}
+
+/* Описание под заголовком */
+.gallery__description {
+    margin-bottom: 25px;
+    color: #666;
+}
+
+/* Блок с формой */
+.gallery__form {
+    margin-bottom: 25px;
+}
+
+/* Кнопка загрузки фотографий */
+.gallery__button {
+    padding: 14px 28px;       /* Внутренние отступы кнопки */
+    border: none;             /* Убираем стандартную рамку */
+    border-radius: 9px;       /* Скругляем углы */
+    background-color: #5da130;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;          /* Меняем курсор при наведении */
+    transition: background-color 0.3s; /* Плавное изменение цвета */
+}
+
+/* Изменяем цвет кнопки при наведении курсора */
+.gallery__button:hover {
+    background-color: #3caa3c;
+}
+
+/* Стили кнопки во время загрузки, когда она заблокирована */
+.gallery__button:disabled {
+    background-color: #5da130;
+;
+    cursor: not-allowed;
+}
+
+/* Индикатор загрузки фотографий */
+.gallery__loader {
+    margin: 20px 0;
+    font-size: 18px;
+    color: #228b22;
+}
+
+/* Блок для отображения ошибок */
+.gallery__error {
+    margin-bottom: 20px;
+    color: #d63031;
+}
+
+/* Контейнер для фотографий */
+.gallery__images {
+    display: grid; /* Используем CSS Grid для расположения фотографий */
+    
+    /* Автоматически подбираем количество колонок в зависимости от ширины экрана */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 20px; /* Расстояние между фотографиями */
+}
+
+/* Стили каждой фотографии */
+.gallery__image {
+    width: 100%;       /* Фотография занимает всю ширину своей колонки */
+    height: 220px;     /* Высота фотографии */
+    object-fit: cover; /* Заполняем область без искажения пропорций */
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Адаптация страницы для экранов шириной до 600 пикселей */
+@media (max-width: 600px) {
+
+    /* Уменьшаем отступы на мобильных устройствах */
+    .gallery {
+        padding: 25px 15px;
+    }
+
+    /* Уменьшаем заголовок */
+    .gallery__title {
+        font-size: 25px;
+    }
+
+    /* На небольших экранах показываем фотографии в одну колонку */
+    .gallery__images {
+        grid-template-columns: 1fr;
+    }
+}

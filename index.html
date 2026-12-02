@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8"><!-- Кодировка,для корректного отображения русских букв -->
+    <!-- Настройка отображения страницы на мобильных устройствах -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Название во вкладке браузера -->
+    <title>Галерея</title>
+    <!-- Подключение файла со стилями -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="gallery">
+        <!-- Заголовок страницы -->
+        <h1 class="gallery__title">Галерея</h1>
+        <!-- Описание на странице -->
+        <p class="gallery__description">
+            Для загрузки случайных фотографии из галереи, нажмите на кнопку, 
+        </p>
+        <!-- Обработка нажатия кнопки -->
+        <form class="gallery__form">
+            <!-- Кнопка отправки формы -->
+            <button class="gallery__button" type="submit">
+                Загрузить фотографии
+            </button>
+        </form>
+        <!-- Индикатор загрузки. -->
+        <div class="gallery__loader" hidden>
+            Загружаем фотографии...
+        </div>
+        <!-- Сообщения об ошибках. -->
+        <div class="gallery__error" aria-live="polite"></div>
+        <!-- Контейнер, для фотографиЙ -->
+        <div class="gallery__images"></div>
+    </main>
+    <!-- Подключаем JavaScript после HTML,
+     чтобы элементы страницы уже существовали к моменту выполнения скрипта -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
